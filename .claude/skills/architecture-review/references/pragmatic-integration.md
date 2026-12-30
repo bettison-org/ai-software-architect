@@ -10,13 +10,14 @@ This document describes how to integrate Pragmatic Enforcer analysis when pragma
 pragmatic_mode:
   enabled: true
   intensity: strict | balanced | lenient
-  applies_to:
-    - reviews
-    - adrs
-    - implementation
+  apply_to:
+    individual_reviews: true
+    collaborative_discussions: true
 ```
 
-**If `pragmatic_mode.enabled == true` AND `reviews` is in `applies_to`**: Include Pragmatic Enforcer as a reviewer.
+**If `enabled` and `apply_to.individual_reviews` are both `true`**: Include Pragmatic Enforcer as a reviewer.
+
+**If `enabled` and `apply_to.collaborative_discussions` are both `true`**: Include it in the collaborative discussion.
 
 ---
 
@@ -276,10 +277,10 @@ Certain recommendations should NOT be challenged by pragmatic mode:
 ```yaml
 pragmatic_mode:
   exemptions:
-    - security
-    - compliance
-    - accessibility
-    - data_loss_prevention
+    security_critical: true
+    data_integrity: true
+    compliance_required: true
+    accessibility: true
 ```
 
 ---

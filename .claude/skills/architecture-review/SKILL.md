@@ -78,10 +78,7 @@ Synthesize findings:
 
 ### 6. Create Review Document
 
-Load template and fill in all sections:
-```bash
-cat .claude/skills/architecture-review/assets/review-template.md
-```
+Read the template, `<skill-base-dir>/assets/review-template.md`, and fill in all sections. `<skill-base-dir>` is this skill's base directory shown at the top of the skill prompt.
 
 Include:
 - Executive summary and overall assessment
@@ -122,7 +119,7 @@ Next Steps:
 
 **Before**: `architecture-status`, `list-members`
 **During**: `specialist-review`, `create-adr`
-**After**: `architecture-recalibration`, `create-adr`
+**After**: `create-adr`, then recalibration, which is a process rather than a skill: see `.architecture/agent_docs/reference.md` § Architecture Recalibration
 
 ## Documentation
 

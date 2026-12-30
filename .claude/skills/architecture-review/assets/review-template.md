@@ -251,8 +251,8 @@ After implementing recommendations, conduct architecture recalibration to assess
 ## Related Documentation
 
 **Architectural Decision Records**:
-- [ADR-XXX: Title](../decisions/adrs/ADR-XXX-title.md) - [How it relates to this review]
-- [ADR-YYY: Title](../decisions/adrs/ADR-YYY-title.md) - [Relationship]
+- [ADR-XXX: Title](../decisions/adrs/[ADR filename]) - [How it relates to this review]
+- [ADR-YYY: Title](../decisions/adrs/[ADR filename]) - [Relationship]
 
 **Previous Reviews**:
 - [Previous review filename] - [Date] - [How architecture has evolved since then]

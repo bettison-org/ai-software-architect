@@ -12,7 +12,7 @@ Conducts focused reviews from a specific specialist's perspective.
 
 This skill performs a deep-dive review from one specialist's expertise:
 1. Parses which specialist and what target to review
-2. Loads or creates the specialist in the team
+2. Loads the specialist from the team, or writes a profile for this review
 3. Analyzes the target from that specialist's unique lens
 4. Conducts expert-level review with specific findings
 5. Generates detailed review document
@@ -38,13 +38,13 @@ Extract from user request:
 - "Security Specialist" + "API authentication" → `security-specialist-api-authentication.md`
 - "Ruby Expert" + "ActiveRecord models" → `ruby-expert-activerecord-models.md`
 
-### 2. Load or Create Specialist
+### 2. Load Specialist or Write a Profile
 
 Check `.architecture/members.yml` for the requested specialist.
 
 **If exists**: Load their profile (specialties, disciplines, domains, perspective)
 
-**If doesn't exist**: Create new member and add to `members.yml`:
+**If doesn't exist**: Write a profile for this review only, without changing `members.yml`:
 ```yaml
 - id: [specialist_id]
   name: "[Person Name]"
@@ -55,8 +55,6 @@ Check `.architecture/members.yml` for the requested specialist.
   domains: ["[Domain 1]", "[Domain 2]"]
   perspective: "[Their unique viewpoint]"
 ```
-
-Inform user: "I've added [Name] ([Title]) to your architecture team."
 
 **Specialist guidance**: See [references/specialist-perspectives.md § Creating New Specialists](references/specialist-perspectives.md#creating-new-specialists)
 
@@ -101,12 +99,7 @@ Adopt the specialist's persona and expertise. Apply their unique lens.
 
 ### 5. Create Review Document
 
-Load the template:
-```bash
-cat .claude/skills/specialist-review/assets/specialist-review-template.md
-```
-
-Fill in all sections with detailed, specific findings.
+Read the template, `<skill-base-dir>/assets/specialist-review-template.md`, and fill in all sections with detailed, specific findings. `<skill-base-dir>` is this skill's base directory shown at the top of the skill prompt.
 
 **Save to**: `.architecture/reviews/[specialist-role]-[target].md`
 
@@ -142,6 +135,8 @@ Next Steps:
 - [Specific next action based on findings]
 ```
 
+**If the specialist isn't in `members.yml`**, show the profile from step 2 and ask whether to add it, saying that every full architecture review would then include them. Add it only if the user agrees.
+
 ## Specialist Quick Reference
 
 **Core Specialists** (see [references/specialist-perspectives.md](references/specialist-perspectives.md)):
@@ -156,7 +151,7 @@ Next Steps:
 - **JavaScript/Python/Ruby/Go/Rust Expert**: Language-specific best practices
 - **Framework Specialists**: React, Rails, Django, Spring, etc.
 
-**Creating new specialists**: Automatically added to team when requested
+**Creating new specialists**: Written for the one review, and added to the team only if the user agrees
 
 ## Related Skills
 

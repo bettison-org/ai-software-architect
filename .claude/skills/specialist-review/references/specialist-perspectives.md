@@ -474,11 +474,9 @@ Document what this specialist reviews:
 - Common issues
 - Best practices to reference
 
-### Step 3: Add to Team
+### Step 3: Offer to Add to Team
 
-Update `.architecture/members.yml` with the new specialist.
-
-Inform user: "I've added [Name] ([Title]) to your architecture team."
+After the review, show the profile and ask whether to add it to `.architecture/members.yml`, saying that every full architecture review would then include them. Update the file only if the user agrees.
 
 ---
 
