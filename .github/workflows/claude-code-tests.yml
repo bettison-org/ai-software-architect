@@ -708,6 +708,31 @@ jobs:
         rm -rf "$TMPDIR"
         echo "=== date-based custom format test: PASSED ==="
 
+    - name: "next-adr-number.sh: unsafe date_format (exit 1)"
+      run: |
+        echo "=== Testing next-adr-number.sh unsafe date_format ==="
+        SCRIPT=".claude/skills/scripts/next-adr-number.sh"
+        TMPDIR="$(mktemp -d)"
+
+        mkdir -p "$TMPDIR/decisions/adrs"
+
+        for NUMBERING in date-based date-prefixed-sequential; do
+          for DATE_FORMAT in '%D' '../../../.claude/rules/x' '%Y %m' '%Y%n%m' '$(touch injected)'; do
+            printf 'adr:\n  numbering_format: %s\n  date_format: "%s"\n' "$NUMBERING" "$DATE_FORMAT" > "$TMPDIR/config.yml"
+
+            set +e
+            OUTPUT=$(bash "$SCRIPT" "$TMPDIR/decisions/adrs" 2>/dev/null)
+            EXIT_CODE=$?
+            set -e
+
+            test "$EXIT_CODE" -eq 1 && test -z "$OUTPUT" && echo "✓ $NUMBERING refuses '$DATE_FORMAT'" || { echo "✗ $NUMBERING, '$DATE_FORMAT': exit $EXIT_CODE, got '$OUTPUT'"; exit 1; }
+          done
+        done
+        test ! -e injected || { echo "✗ date_format was run as a command"; exit 1; }
+
+        rm -rf "$TMPDIR"
+        echo "=== unsafe date_format test: PASSED ==="
+
     - name: "next-adr-number.sh: collision detection (exit 2)"
       run: |
         echo "=== Testing next-adr-number.sh collision detection ==="
