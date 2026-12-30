@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   claude-setup-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         project-type: [nodejs, rails, python, generic]
@@ -366,7 +366,7 @@ jobs:
         include-hidden-files: true
 
   script-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - name: Checkout repository
@@ -837,7 +837,7 @@ jobs:
         echo "=== date-prefixed-sequential test: PASSED ==="
 
   cross-compatibility-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: claude-setup-tests
     
     steps:
