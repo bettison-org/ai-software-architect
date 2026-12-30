@@ -119,7 +119,7 @@ Focused expert reviews.
 **Actions**:
 - Deep-dive from specific perspective
 - Targeted recommendations
-- Auto-creates new specialists
+- Offers to add a new specialist to the team
 
 ### 5. list-members
 View architecture team.

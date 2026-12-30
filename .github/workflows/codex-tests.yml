@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   codex-setup-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         project-type: [nodejs, python, generic]
@@ -390,7 +390,7 @@ jobs:
         include-hidden-files: true
 
   codex-context-integration-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: codex-setup-tests
     
     steps:
@@ -480,7 +480,7 @@ jobs:
         echo "GitHub Copilot context integration tests completed."
 
   cross-assistant-codex-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [codex-setup-tests]
     
     steps:

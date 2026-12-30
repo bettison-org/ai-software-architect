@@ -121,6 +121,15 @@ case "$NUMBERING_FORMAT" in
     ;;
 esac
 
+# --- Refuse a prefix that could name another directory ---
+
+case "$PREFIX" in
+  *[!A-Za-z0-9._-]*)
+    echo "ERROR: date_format gives a prefix that isn't safe in a file name: $DATE_FORMAT" >&2
+    exit 1
+    ;;
+esac
+
 # --- Collision detection (topic already used under this prefix) ---
 
 if [ -n "$TOPIC_SLUG" ]; then

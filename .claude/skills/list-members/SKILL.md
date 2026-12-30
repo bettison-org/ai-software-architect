@@ -91,7 +91,7 @@ Request a review from any specialist, even if they don't exist:
 - "Ask Ruby Expert to review my modules"
 - "Have Accessibility Expert review forms"
 
-I'll create the specialist and add them to your team automatically.
+I'll write the specialist's profile for that review, then ask whether to add them to your team.
 
 Or manually edit `.architecture/members.yml` and add:
 ```yaml
@@ -133,7 +133,7 @@ Document decisions with team input
 ### 4. Provide Context
 After listing:
 - Explain when to use specialist vs full reviews
-- Show how to add new members dynamically
+- Show how to add new members
 - Provide usage examples
 - Suggest next steps
 
@@ -143,7 +143,7 @@ After showing full roster, provide a concise summary:
 Ready to use your architecture team:
 - [N] specialists available
 - Request reviews: "Ask [specialist] to review [target]"
-- Add new specialists: Just ask for them by name
+- Try a new specialist: Ask for them by name, then choose whether to keep them
 - Full review: "Start architecture review for [scope]"
 ```
 
@@ -160,16 +160,16 @@ Ready to use your architecture team:
 - "What's our architecture status?" - See how team has been used
 
 **When Adding Members**:
-- Just request a specialist that doesn't exist - they'll be created automatically
+- Just request a specialist that doesn't exist - after the review, you'll be asked whether to add them
 - "Setup ai-software-architect" - Adds members based on your tech stack
 
 **Workflow Examples**:
 1. List members → Identify relevant specialist → Request review
-2. Need new expertise → Request it → Specialist auto-created → List to verify
+2. Need new expertise → Request it → Agree to add the specialist → List to verify
 3. Status check → List members → Review with specific specialists
 
 ## Notes
 - Keep presentation clear and scannable
 - Make it actionable with specific commands
 - Encourage exploration and usage
-- Explain that team can grow dynamically
+- Explain that the user decides who joins the team

@@ -208,7 +208,7 @@ members:
   definition_file: members.yml
 
   # Allow dynamic member creation
-  # When true, new members can be added during reviews if expertise is needed
+  # When true, a review may offer to add a member; the user decides
   allow_dynamic_creation: true
 
 # Templates configuration

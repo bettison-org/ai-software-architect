@@ -313,7 +313,7 @@ adr:
 ```yaml
 members:
   definition_file: members.yml          # Path to members definition
-  allow_dynamic_creation: true          # Can add members during reviews
+  allow_dynamic_creation: true          # Reviews may offer to add members
 ```
 
 ---

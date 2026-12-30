@@ -400,15 +400,17 @@ The framework's behavior is controlled via `.architecture/config.yml`.
 pragmatic_mode:
   enabled: true
   intensity: balanced  # strict | balanced | lenient
-  applies_to:
-    - reviews
-    - adrs
-    - implementation
+  apply_to:
+    individual_reviews: true
+    collaborative_discussions: true
+    implementation_planning: true
+    adr_creation: true
+    specific_reviews: true
   exemptions:
-    - security
-    - compliance
-    - accessibility
-    - data_loss_prevention
+    security_critical: true
+    data_integrity: true
+    compliance_required: true
+    accessibility: true
 ```
 
 **Intensity levels**:

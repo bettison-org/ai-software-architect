@@ -76,13 +76,13 @@ Use the template from `.architecture/templates/adr-template.md`:
 **If deferrals enabled**: Track deferred decisions in `.architecture/deferrals.md`
 
 ### 7. Save ADR
-Write to: `.architecture/decisions/adrs/ADR-XXX-title.md`
+Write to: `.architecture/decisions/adrs/<filename>`, the filename from step 4
 
 ### 8. Report to User
 ```
-Created ADR-XXX: [Title]
+Created [H1 heading from step 4]
 
-Location: .architecture/decisions/adrs/ADR-XXX-title.md
+Location: .architecture/decisions/adrs/[filename from step 4]
 Status: [Status]
 
 Key Points:

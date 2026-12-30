@@ -165,7 +165,7 @@ Choose the right installation method for your workflow:
 | **Advanced Features** | ⚠️ 33% | ⚠️ 60% | ⚠️ 33% | ✅ 100% | Traditional most complete |
 | **Input Validation** | ⚠️ Basic | ✅ Yes | ⚠️ Basic | ❌ No | Skills best |
 | **Pragmatic Mode** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | All support YAGNI |
-| **Dynamic Members** | ❌ No | ✅ Yes | ❌ No | ✅ Yes | Skills & Traditional auto-create |
+| **Dynamic Members** | ❌ No | ✅ Yes | ❌ No | ✅ Yes | Skills ask first; Traditional auto-creates |
 | **Recalibration** | ❌ No | ⚠️ Planned | ❌ No | ✅ Yes | Traditional only |
 | **Project Analysis** | ✅ Advanced | ❌ Basic | ✅ Advanced | ⚠️ Basic | Plugin & MCP: Advanced |
 | **Error Handling** | ✅ Explicit | ✅ Explicit | ✅ Explicit | ⚠️ Implicit | Plugin, Skills, MCP clearest |
